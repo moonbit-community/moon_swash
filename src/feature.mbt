@@ -206,10 +206,10 @@ pub fn Features::from_font(font : FontRef) -> Features {
 ///|
 pub fn Features::iter(self : Features) -> Iter[Feature] {
   match self.kind {
-    Empty => Iter::new(fn() { None })
+    Empty => Iter(fn() { None })
     At(af) => {
       let it = af.iter()
-      Iter::new(fn() {
+      Iter(fn() {
         match it.next() {
           None => None
           Some(f) => {
@@ -222,7 +222,7 @@ pub fn Features::iter(self : Features) -> Iter[Feature] {
     }
     AtAll(af) => {
       let it = af.iter()
-      Iter::new(fn() {
+      Iter(fn() {
         match it.next() {
           None => None
           Some((stage, tag)) => {
@@ -234,7 +234,7 @@ pub fn Features::iter(self : Features) -> Iter[Feature] {
     }
     Aat(af) => {
       let it = af.iter()
-      Iter::new(fn() {
+      Iter(fn() {
         match it.next() {
           None => None
           Some((tag, desc)) =>
@@ -270,7 +270,7 @@ fn AatWritingSystems::iter(self : AatWritingSystems) -> Iter[AatWritingSystem] {
   let morx = self.morx
   let kern = self.kern
   let mut done = false
-  Iter::new(fn() {
+  Iter(fn() {
     if done {
       None
     } else {
@@ -301,10 +301,10 @@ pub fn WritingSystems::from_font(font : FontRef) -> WritingSystems {
 ///|
 pub fn WritingSystems::iter(self : WritingSystems) -> Iter[WritingSystem] {
   match self.kind {
-    Empty => Iter::new(fn() { None })
+    Empty => Iter(fn() { None })
     At(ws) => {
       let it = ws.iter()
-      Iter::new(fn() {
+      Iter(fn() {
         match it.next() {
           None => None
           Some(v) => {
@@ -322,7 +322,7 @@ pub fn WritingSystems::iter(self : WritingSystems) -> Iter[WritingSystem] {
     }
     Aat(ws) => {
       let it = ws.iter()
-      Iter::new(fn() {
+      Iter(fn() {
         match it.next() {
           None => None
           Some(v) =>

@@ -495,7 +495,7 @@ pub fn Weight::parse(s0 : String) -> Weight? {
   } else if s == "bold" {
     Some(Weight::bold())
   } else {
-    try @string.parse_int(s, base=10) catch {
+    try @string.parse_int(s, radix=10) catch {
       _ => None
     } noraise {
       v => Some({ value: v.max(1).min(1000).to_uint16(), })

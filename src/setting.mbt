@@ -114,7 +114,7 @@ fn parse_list_tokens(source : String) -> Iter[(Tag, StringView)] {
   let len = source.length()
   let mut pos = 0
   let mut stopped = false
-  Iter::new(fn() {
+  Iter(fn() {
     if stopped {
       return None
     }
@@ -169,7 +169,7 @@ pub fn Setting::parse_feature(s : String) -> FeatureSetting? {
 ///|
 pub fn Setting::parse_feature_list(s : String) -> Iter[FeatureSetting] {
   let tokens = parse_list_tokens(s)
-  Iter::new(fn() {
+  Iter(fn() {
     match tokens.next() {
       None => None
       Some((tag, value_sv)) => {
@@ -178,7 +178,7 @@ pub fn Setting::parse_feature_list(s : String) -> Iter[FeatureSetting] {
           "" | "on" => (true, 1)
           "off" => (true, 0)
           _ =>
-            try @string.parse_int(value_sv, base=10) catch {
+            try @string.parse_int(value_sv, radix=10) catch {
               _ => (false, 0)
             } noraise {
               v => if v < 0 || v > 0xFFFF { (false, 0) } else { (true, v) }
@@ -202,7 +202,7 @@ pub fn Setting::parse_variation(s : String) -> VariationSetting? {
 ///|
 pub fn Setting::parse_variation_list(s : String) -> Iter[VariationSetting] {
   let tokens = parse_list_tokens(s)
-  Iter::new(fn() {
+  Iter(fn() {
     match tokens.next() {
       None => None
       Some((tag, value_sv)) =>

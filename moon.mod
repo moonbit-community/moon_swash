@@ -1,9 +1,9 @@
 name = "Milky2018/moon_swash"
 
-version = "0.1.15"
+version = "0.1.16"
 
 import {
-  "Milky2018/moon_zeno@0.1.5",
+  "Milky2018/moon_zeno@0.1.6",
   "Milky2018/moon_yazi@0.1.4",
   "Milky2018/moon_skrifa@0.2.0",
 }
