@@ -13,13 +13,6 @@
 // limitations under the License.
 
 ///|
-/// PNG helpers (scaffold).
-///
-/// Upstream swash decodes embedded PNG glyph bitmaps and relies on `yazi` for
-/// zlib inflation of IDAT chunks. We keep a minimal shared building block here
-/// so the rest of the bitmap pipeline can be ported incrementally.
-
-///|
 /// Returns true if the data begins with the PNG signature.
 pub fn is_png(data : Bytes) -> Bool {
   data.length() >= 8 &&
@@ -34,12 +27,25 @@ pub fn is_png(data : Bytes) -> Bool {
 }
 
 ///|
-/// Inflates a zlib stream.
+/// An error encountered while inflating a zlib stream.
+pub suberror ZlibDecodeError {
+  ZlibDecodeError(String)
+}
+
+///|
+pub fn ZlibDecodeError::to_string(self : ZlibDecodeError) -> String {
+  let ZlibDecodeError(message) = self
+  message
+}
+
+///|
+/// Inflates a zlib stream and validates its Adler-32 trailer.
 ///
 /// In PNG this is used for concatenated IDAT data.
-pub fn inflate_zlib(data : Bytes) -> Array[Byte] raise @yazi.YaziError {
-  let (out, _) = @yazi.decompress(data, Zlib)
-  out
+pub fn inflate_zlib(data : Bytes) -> Array[Byte] raise ZlibDecodeError {
+  @zlib.decompress(data[:]).to_array() catch {
+    error => raise ZlibDecodeError(error.to_string())
+  }
 }
 
 // ---- Internal PNG decoder (ported from upstream swash) --------------------

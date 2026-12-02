@@ -4,6 +4,11 @@ MoonBit port of Rust `swash` for font metadata, text shaping, and glyph scaling/
 
 ## Install
 
+Version 0.2 uses the MoonBit standard library's zlib decoder for embedded PNG
+glyphs. Use MoonBit 1.0.0-rc1 (2026-11-26) or newer. The
+`scale.inflate_zlib` helper now raises `scale.ZlibDecodeError`, and a bad
+Adler-32 checksum is rejected.
+
 Add imports in your `moon.pkg`:
 
 ```text

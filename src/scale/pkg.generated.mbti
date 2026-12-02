@@ -4,18 +4,21 @@ package "Milky2018/moon_swash/scale"
 import {
   "Milky2018/moon_skrifa/outline",
   "Milky2018/moon_swash",
-  "Milky2018/moon_yazi",
   "Milky2018/moon_zeno",
 }
 
 // Values
 pub fn blit(Array[Byte], UInt32, UInt32, Int32, Int32, Array[Byte], Array[Byte], UInt32, UInt32) -> Unit
 
-pub fn inflate_zlib(Bytes) -> Array[Byte] raise @moon_yazi.YaziError
+pub fn inflate_zlib(Bytes) -> Array[Byte] raise ZlibDecodeError
 
 pub fn is_png(Bytes) -> Bool
 
 // Errors
+pub suberror ZlibDecodeError {
+  ZlibDecodeError(String)
+}
+pub fn ZlibDecodeError::to_string(Self) -> String
 
 // Types and methods
 type ColorProxy
