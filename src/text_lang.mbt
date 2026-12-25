@@ -78,7 +78,7 @@ fn text_lang_find_dash(s : String, start : Int32) -> Int32 {
   let n = s.length()
   let mut i = start
   while i < n {
-    if s.code_unit_at(i) == '-' {
+    if s[i] == '-' {
       return i
     }
     i = i + 1
@@ -178,8 +178,8 @@ pub fn Language::parse(tag : String) -> Language? {
   let mut lang_index = -1
   let p0_len = p0_end
   if p0_len == 2 {
-    let a_opt = text_lang_ascii_lower(tag.code_unit_at(0).to_int())
-    let b_opt = text_lang_ascii_lower(tag.code_unit_at(1).to_int())
+    let a_opt = text_lang_ascii_lower(tag[0].to_int())
+    let b_opt = text_lang_ascii_lower(tag[1].to_int())
     let (a, b) = match (a_opt, b_opt) {
       (Some(a), Some(b)) => (a, b)
       _ => return None
@@ -202,9 +202,9 @@ pub fn Language::parse(tag : String) -> Language? {
   } else if p0_len == 3 {
     let (a, b, c) = match
       (
-        text_lang_ascii_lower(tag.code_unit_at(0).to_int()),
-        text_lang_ascii_lower(tag.code_unit_at(1).to_int()),
-        text_lang_ascii_lower(tag.code_unit_at(2).to_int()),
+        text_lang_ascii_lower(tag[0].to_int()),
+        text_lang_ascii_lower(tag[1].to_int()),
+        text_lang_ascii_lower(tag[2].to_int()),
       ) {
       (Some(a), Some(b), Some(c)) => (a, b, c)
       _ => return None
@@ -229,8 +229,8 @@ pub fn Language::parse(tag : String) -> Language? {
     if p1_len == 2 {
       let (a, b) = match
         (
-          text_lang_ascii_upper(tag.code_unit_at(p1_start).to_int()),
-          text_lang_ascii_upper(tag.code_unit_at(p1_start + 1).to_int()),
+          text_lang_ascii_upper(tag[p1_start].to_int()),
+          text_lang_ascii_upper(tag[p1_start + 1].to_int()),
         ) {
         (Some(a), Some(b)) => (a, b)
         _ => return None
@@ -242,10 +242,10 @@ pub fn Language::parse(tag : String) -> Language? {
     } else if p1_len == 4 {
       let (a0, a1, a2, a3) = match
         (
-          text_lang_ascii_upper(tag.code_unit_at(p1_start).to_int()),
-          text_lang_ascii_lower(tag.code_unit_at(p1_start + 1).to_int()),
-          text_lang_ascii_lower(tag.code_unit_at(p1_start + 2).to_int()),
-          text_lang_ascii_lower(tag.code_unit_at(p1_start + 3).to_int()),
+          text_lang_ascii_upper(tag[p1_start].to_int()),
+          text_lang_ascii_lower(tag[p1_start + 1].to_int()),
+          text_lang_ascii_lower(tag[p1_start + 2].to_int()),
+          text_lang_ascii_lower(tag[p1_start + 3].to_int()),
         ) {
         (Some(a0), Some(a1), Some(a2), Some(a3)) => (a0, a1, a2, a3)
         _ => return None
@@ -266,8 +266,8 @@ pub fn Language::parse(tag : String) -> Language? {
   if p2_start < n && !has_region && p2_len == 2 {
     let (a, b) = match
       (
-        text_lang_ascii_upper(tag.code_unit_at(p2_start).to_int()),
-        text_lang_ascii_upper(tag.code_unit_at(p2_start + 1).to_int()),
+        text_lang_ascii_upper(tag[p2_start].to_int()),
+        text_lang_ascii_upper(tag[p2_start + 1].to_int()),
       ) {
       (Some(a), Some(b)) => (a, b)
       _ => return None

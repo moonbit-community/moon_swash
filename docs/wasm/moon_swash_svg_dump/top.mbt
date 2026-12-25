@@ -28,7 +28,7 @@ fn parse_size(s : String) -> Double? {
   }
   let mut i = 0
   let mut sign = 1.0
-  if s.code_unit_at(0) == 45 { // '-'
+  if s[0] == 45 { // '-'
     sign = -1.0
     i = 1
   }
@@ -37,7 +37,7 @@ fn parse_size(s : String) -> Double? {
   let mut frac_scale = 1.0
   let mut seen_dot = false
   while i < s.length() {
-    let c = s.code_unit_at(i)
+    let c = s[i]
     if c == 46 && !seen_dot { // '.'
       seen_dot = true
       i = i + 1
