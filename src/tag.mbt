@@ -47,16 +47,16 @@ pub fn tag_from_str_lossy(s : String) -> Tag {
   let mut b3 : UInt32 = 32
   let len = s.length()
   if len > 0 {
-    b0 = s.code_unit_at(0).to_int().reinterpret_as_uint()
+    b0 = s[0].to_int().reinterpret_as_uint()
   }
   if len > 1 {
-    b1 = s.code_unit_at(1).to_int().reinterpret_as_uint()
+    b1 = s[1].to_int().reinterpret_as_uint()
   }
   if len > 2 {
-    b2 = s.code_unit_at(2).to_int().reinterpret_as_uint()
+    b2 = s[2].to_int().reinterpret_as_uint()
   }
   if len > 3 {
-    b3 = s.code_unit_at(3).to_int().reinterpret_as_uint()
+    b3 = s[3].to_int().reinterpret_as_uint()
   }
   (b0 << 24) | (b1 << 16) | (b2 << 8) | b3
 }

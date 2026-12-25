@@ -52,7 +52,7 @@ fn parse_tag_token(s : String, pos0 : Int32) -> (Tag, Int32)? {
   if pos0 >= len {
     return None
   }
-  let quote_u16 = s.code_unit_at(pos0)
+  let quote_u16 = s[pos0]
   let quote = quote_u16.to_int()
   if quote != 0x22 && quote != 0x27 { // '"' or '\''
     return None
@@ -64,7 +64,7 @@ fn parse_tag_token(s : String, pos0 : Int32) -> (Tag, Int32)? {
   let mut b2 : UInt32 = 0
   let mut b3 : UInt32 = 0
   while pos < len {
-    let c = s.code_unit_at(pos).to_int()
+    let c = s[pos].to_int()
     if c == quote {
       if n != 4 {
         return None
@@ -100,10 +100,10 @@ fn parse_tag_token(s : String, pos0 : Int32) -> (Tag, Int32)? {
 fn trim_range(s : String, start0 : Int32, end0 : Int32) -> (Int32, Int32) {
   let mut start = start0
   let mut end = end0
-  while start < end && is_ascii_whitespace(s.code_unit_at(start).to_int()) {
+  while start < end && is_ascii_whitespace(s[start].to_int()) {
     start = start + 1
   }
-  while end > start && is_ascii_whitespace(s.code_unit_at(end - 1).to_int()) {
+  while end > start && is_ascii_whitespace(s[end - 1].to_int()) {
     end = end - 1
   }
   (start, end)
@@ -120,7 +120,7 @@ fn parse_list_tokens(source : String) -> Iter[(Tag, StringView)] {
     }
     // Skip leading whitespace and commas.
     while pos < len {
-      let c = source.code_unit_at(pos).to_int()
+      let c = source[pos].to_int()
       if !is_ascii_whitespace(c) && c != 0x2C { // ','
         break
       }
@@ -138,18 +138,17 @@ fn parse_list_tokens(source : String) -> Iter[(Tag, StringView)] {
       Some((tag, after_tag)) => {
         pos = after_tag
         // Skip whitespace before the value.
-        while pos < len &&
-              is_ascii_whitespace(source.code_unit_at(pos).to_int()) {
+        while pos < len && is_ascii_whitespace(source[pos].to_int()) {
           pos = pos + 1
         }
         let start0 = pos
         // Read until comma or end.
-        while pos < len && source.code_unit_at(pos).to_int() != 0x2C {
+        while pos < len && source[pos].to_int() != 0x2C {
           pos = pos + 1
         }
         let end0 = pos
         // Consume trailing comma if present.
-        if pos < len && source.code_unit_at(pos).to_int() == 0x2C {
+        if pos < len && source[pos].to_int() == 0x2C {
           pos = pos + 1
         }
         let (start, end) = trim_range(source, start0, end0)
