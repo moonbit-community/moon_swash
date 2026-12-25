@@ -1217,15 +1217,15 @@ pub fn Stretch::expanded() -> Self
 pub fn Stretch::extra_condensed() -> Self
 pub fn Stretch::extra_expanded() -> Self
 pub fn Stretch::from_percentage(Double) -> Self
+pub fn Stretch::ge(Self, Self) -> Bool
+pub fn Stretch::gt(Self, Self) -> Bool
 pub fn Stretch::is_condensed(Self) -> Bool
 pub fn Stretch::is_expanded(Self) -> Bool
 pub fn Stretch::is_normal(Self) -> Bool
+pub fn Stretch::le(Self, Self) -> Bool
+pub fn Stretch::lt(Self, Self) -> Bool
 pub fn Stretch::normal() -> Self
 pub fn Stretch::not_equal(Self, Self) -> Bool
-pub fn Stretch::op_ge(Self, Self) -> Bool
-pub fn Stretch::op_gt(Self, Self) -> Bool
-pub fn Stretch::op_le(Self, Self) -> Bool
-pub fn Stretch::op_lt(Self, Self) -> Bool
 pub fn Stretch::output(Self, &Logger) -> Unit
 pub fn Stretch::parse(String) -> Self?
 pub fn Stretch::raw(Self) -> UInt16
@@ -1384,14 +1384,14 @@ pub fn Weight::compare(Self, Self) -> Int32
 pub fn Weight::equal(Self, Self) -> Bool
 pub fn Weight::extra_bold() -> Self
 pub fn Weight::extra_light() -> Self
+pub fn Weight::ge(Self, Self) -> Bool
+pub fn Weight::gt(Self, Self) -> Bool
+pub fn Weight::le(Self, Self) -> Bool
 pub fn Weight::light() -> Self
+pub fn Weight::lt(Self, Self) -> Bool
 pub fn Weight::medium() -> Self
 pub fn Weight::normal() -> Self
 pub fn Weight::not_equal(Self, Self) -> Bool
-pub fn Weight::op_ge(Self, Self) -> Bool
-pub fn Weight::op_gt(Self, Self) -> Bool
-pub fn Weight::op_le(Self, Self) -> Bool
-pub fn Weight::op_lt(Self, Self) -> Bool
 pub fn Weight::output(Self, &Logger) -> Unit
 pub fn Weight::parse(String) -> Self?
 pub fn Weight::semi_bold() -> Self

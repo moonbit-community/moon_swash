@@ -791,7 +791,7 @@ pub extend Attributes with Eq::{not_equal, equal}
 pub extend Attributes with Show::{to_string, output}
 
 ///|
-pub extend Stretch with Compare::{op_lt, op_le, op_ge, compare, op_gt}
+pub extend Stretch with Compare::{lt, le, ge, compare, gt}
 
 ///|
 pub extend Stretch with Eq::{not_equal, equal}
@@ -809,7 +809,7 @@ pub extend Style with Show::{output}
 pub extend Synthesis with Eq::{not_equal, equal}
 
 ///|
-pub extend Weight with Compare::{op_lt, op_le, op_ge, compare, op_gt}
+pub extend Weight with Compare::{lt, le, ge, compare, gt}
 
 ///|
 pub extend Weight with Eq::{not_equal, equal}
