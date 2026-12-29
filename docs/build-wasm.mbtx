@@ -1,0 +1,131 @@
+----
+import {
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/async/process",
+  "moonbitlang/core/async/stdio",
+  "moonbitlang/core/env",
+  "moonbitlang/core/path",
+}
+----
+
+// Copyright 2025 International Digital Economy Academy
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+///|
+const PKG_REL_PATH : String = "docs/wasm/moon_swash_svg_dump"
+
+///|
+const MARKER_REL_PATH : String = "docs/wasm/moon_swash_svg_dump/moon.mod"
+
+///|
+const BUILT_WASM_REL_PATH : String = "docs/wasm/moon_swash_svg_dump/_build/wasm/release/build/moon_swash_svg_dump.wasm"
+
+///|
+const OUT_WASM_REL_PATH : String = "docs/assets/moon_swash_svg_dump.wasm"
+
+///|
+async fn write_usage(output : @stdio.Output) -> Unit {
+  output.text.write(
+    (
+      #|Usage: moon run --target wasm docs/build-wasm.mbtx [-- [--dry-run]]
+      #|       moon run --target wasm docs/build-wasm.mbtx -- -h|--help
+      #|
+      #|Build docs/wasm/moon_swash_svg_dump (release wasm) and copy the output to
+      #|docs/assets/moon_swash_svg_dump.wasm.
+      #|
+      #|Pass `--` before script options so `moon run` forwards them to this script.
+      #|
+      #|Options:
+      #|  --dry-run   Print planned build and copy actions without running them
+      #|  -h, --help  Show this help message
+    ) +
+    "\n",
+  )
+}
+
+///|
+async fn find_repo_root_from(start : @path.Path) -> @path.Path? {
+  let mut dir = start
+  for ;; {
+    let marker = (dir / @path.Path(MARKER_REL_PATH)).to_string()
+    if @fs.exists(marker) {
+      return Some(dir)
+    }
+    let parent = dir.dirname()
+    if parent == dir {
+      return None
+    }
+    dir = parent
+  }
+}
+
+///|
+async fn find_repo_root() -> @path.Path {
+  let cwd = @path.Path(@fs.realpath("."))
+  if find_repo_root_from(cwd) is Some(root) {
+    return root
+  }
+  if @env.args().get(0) is Some(arg0) && !arg0.is_empty() {
+    let exe_dir = @path.Path(@fs.realpath(arg0)).dirname() catch {
+      _ => @path.Path(arg0).dirname()
+    }
+    if find_repo_root_from(exe_dir) is Some(root) {
+      return root
+    }
+  }
+  fail("could not locate repository root containing \{MARKER_REL_PATH}")
+}
+
+///|
+fn main {
+  let mut dry_run = false
+  for arg in @env.args()[1:] {
+    match arg {
+      "-h" | "--help" => {
+        write_usage(@stdio.stdout)
+        return
+      }
+      "--dry-run" => dry_run = true
+      _ => {
+        @stdio.stderr.text.write("error: unknown argument: \{arg}\n")
+        write_usage(@stdio.stderr)
+        @env.exit(2)
+      }
+    }
+  }
+  let root = find_repo_root()
+  let pkg = (root / @path.Path(PKG_REL_PATH)).to_string()
+  let built = (root / @path.Path(BUILT_WASM_REL_PATH)).to_string()
+  let out = (root / @path.Path(OUT_WASM_REL_PATH)).to_string()
+  if dry_run {
+    println("would run: (cd \{pkg} && moon build --target wasm --release -d)")
+    println("would copy: \{built} -> \{out}")
+    return
+  }
+  @process.run(
+    "moon",
+    ["build", "--target", "wasm", "--release", "-d"],
+    cwd=pkg,
+    accepted_exit_code=code => code == 0,
+  )
+  |> ignore
+  let wasm_bytes = @fs.read_binary(built)
+  @fs.mkdir(
+    @path.Path(out).dirname().to_string(),
+    recursive=true,
+    allow_existing=true,
+  )
+  @fs.write_binary(out, wasm_bytes, create_mode=CreateOrTruncate)
+  println("updated: \{out}")
+}

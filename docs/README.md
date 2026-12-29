@@ -41,7 +41,7 @@ Then open:
 From repo root:
 
 ```bash
-./docs/build-wasm.sh
+moon run --target wasm docs/build-wasm.mbtx
 ```
 
 ## GitHub Pages
